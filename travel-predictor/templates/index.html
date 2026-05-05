@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ TravelDestiny AI - Smart Destination Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <h1>TravelDestiny AI</h1>
+            </div>
+            <p>AI-Powered Destination Recommendations</p>
+        </header>
+
+        <!-- Main Form -->
+        <main class="main-content">
+            <div class="form-container">
+                <h2><i class="fas fa-magic"></i> Find Your Perfect Destination</h2>
+                <form id="travelForm" class="travel-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-dollar-sign"></i> Budget ($)</label>
+                        <input type="range" id="budget" min="500" max="10000" value="2000">
+                        <span id="budgetValue">$2000</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Travelers</label>
+                        <select id="travelers">
+                            <option value="1">Solo</option>
+                            <option value="2" selected>Couple</option>
+                            <option value="3">Friends (3)</option>
+                            <option value="4">Family (4+)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-days"></i> Trip Duration</label>
+                        <select id="duration">
+                            <option value="3">3 days</option>
+                            <option value="7" selected>1 week</option>
+                            <option value="14">2 weeks</option>
+                            <option value="21">3 weeks</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-sun"></i> Season</label>
+                            <select id="season">
+                                <option value="summer" selected>Summer</option>
+                                <option value="winter">Winter</option>
+                                <option value="spring">Spring</option>
+                                <option value="fall">Fall</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-hiking"></i> Travel Style</label>
+                            <select id="travelStyle">
+                                <option value="adventure">Adventure</option>
+                                <option value="relaxation" selected>Relaxation</option>
+                                <option value="culture">Culture</option>
+                                <option value="food">Food</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-heart"></i> Main Interest</label>
+                        <select id="interests">
+                            <option value="history">History</option>
+                            <option value="beach" selected>Beach</option>
+                            <option value="nature">Nature</option>
+                            <option value="nightlife">Nightlife</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <i class="fas fa-rocket"></i>
+                        Predict My Destination
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="results-container" style="display: none;">
+                <h2><i class="fas fa-star"></i> Your Perfect Destinations</h2>
+                <div id="destinationsList" class="destinations-grid"></div>
+            </div>
+        </main>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>AI is finding your perfect destinations...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
